@@ -151,7 +151,7 @@
   var PEAKS = [0.785,0.958,0.908,0.703,0.257,0.408,0.852,0.625,0.873,0.777,0.214,0.083,0.81,0.894,0.917,0.774,0.484,0.835,0.791,0.611,0.475,0.705,0.653,0.839,0.707,0.133,0.927,0.845,0.636,0.853,0.227,0.338,0.894,0.657,0.736,0.507,0.455,0.902,0.594,0.558,0.02,0.926,0.948,0.621,0.325,0.667,0.766,0.86,0.971,0.789,0.251,0.154,0.796,0.786,0.927,0.418,0.195,0.854,0.623,0.401,0.56,0.897,0.601,0.521,0.692,0.284,0.766,1,0.706,0.854,0.801,0.538,0.782,0.985,0.872,0.803,0.846,0.32,0.166,0.711,0.56,0.873,0.73,0.829,0.13,0.857,0.522,0.618,0.187,0.04,0.761,0.569,0.439,0.588,0.367,0.073,0.786,0.7,0.863,0.713,0.595,0.605,0.7,0.224,0.641,0.318,0.761,0.563,0.178,0];
 
   var player = document.getElementById("player");
-  var audio = document.getElementById("voice-audio");
+  var ytHost = document.getElementById("yt-voice-host");
   var playBtn = document.getElementById("play-btn");
   var wave = document.getElementById("wave");
   var bars = document.getElementById("wave-bars");
@@ -188,62 +188,124 @@
     fill.innerHTML = fgHtml;
   }
 
-  function paint() {
-    if (!audio || !wave) return;
-    var d = audio.duration;
-    var ratio = d && isFinite(d) ? audio.currentTime / d : 0;
-    var pct = (ratio * 100).toFixed(2) + "%";
-    wave.style.setProperty("--p", pct);
-    wave.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
-    if (tCur) tCur.textContent = fmt(audio.currentTime);
-  }
-
-  if (player && audio) {
+  if (player && ytHost && playBtn) {
     buildWave();
     window.addEventListener("resize", function () {
       lastBars = 0;
       buildWave();
     });
 
-    var loaded = false;
-    audio.addEventListener("loadedmetadata", function () {
-      loaded = true;
-      if (tDur) tDur.textContent = fmt(audio.duration);
-    });
-    audio.addEventListener("timeupdate", paint);
-    audio.addEventListener("play", function () {
-      player.classList.add("is-playing");
-      playBtn.setAttribute("aria-pressed", "true");
-      playBtn.setAttribute("aria-label", "목소리 샘플 일시정지");
-    });
-    audio.addEventListener("pause", function () {
-      player.classList.remove("is-playing");
-      playBtn.setAttribute("aria-pressed", "false");
-      playBtn.setAttribute("aria-label", "목소리 샘플 재생");
-    });
-    audio.addEventListener("ended", function () {
-      player.classList.remove("is-playing");
-      playBtn.setAttribute("aria-pressed", "false");
-      playBtn.setAttribute("aria-label", "목소리 샘플 다시 듣기");
-      paint();
-    });
-    audio.addEventListener("error", function () {
-      player.classList.add("has-error");
-      if (tDur) tDur.textContent = "--:--";
-      var title = player.querySelector(".player-title");
-      if (title) title.textContent = "음성 파일을 불러오지 못했습니다";
-    });
+    var videoId = ytHost.getAttribute("data-video-id") || "jYP_w8U6u7k";
+    var ytPlayer = null;
+    var ytReady = false;
+    var wantPlay = false;
+    var isPlaying = false;
+    var knownDuration = 429; /* 7:09 */
+    var pollTimer = null;
 
-    playBtn.addEventListener("click", function () {
-      if (audio.paused) {
-        var p = audio.play();
-        if (p && p.catch) {
-          p.catch(function () {
-            /* autoplay policies or a missing file */
-          });
+    function updateProgress(cur, dur) {
+      if (!wave) return;
+      var d = dur && isFinite(dur) && dur > 0 ? dur : knownDuration;
+      var ratio = d > 0 ? Math.max(0, Math.min(1, cur / d)) : 0;
+      wave.style.setProperty("--p", (ratio * 100).toFixed(2) + "%");
+      wave.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+      if (tCur) tCur.textContent = fmt(cur);
+      if (tDur) tDur.textContent = fmt(d);
+    }
+
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      if (playing) {
+        player.classList.add("is-playing");
+        playBtn.setAttribute("aria-pressed", "true");
+        playBtn.setAttribute("aria-label", "목소리 샘플 일시정지");
+        if (!pollTimer) {
+          pollTimer = setInterval(function () {
+            if (ytPlayer && ytReady && ytPlayer.getCurrentTime) {
+              var d = ytPlayer.getDuration ? ytPlayer.getDuration() : knownDuration;
+              if (d > 0) knownDuration = d;
+              updateProgress(ytPlayer.getCurrentTime(), knownDuration);
+            }
+          }, 250);
         }
       } else {
-        audio.pause();
+        player.classList.remove("is-playing");
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.setAttribute("aria-label", "목소리 샘플 재생");
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      if (!window.YT || !window.YT.Player) return;
+      ytPlayer = new window.YT.Player("yt-voice-host", {
+        height: "1",
+        width: "1",
+        videoId: videoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1
+        },
+        events: {
+          onReady: function () {
+            ytReady = true;
+            var d = ytPlayer.getDuration ? ytPlayer.getDuration() : 0;
+            if (d > 0) {
+              knownDuration = d;
+              if (tDur) tDur.textContent = fmt(d);
+            }
+            if (wantPlay) {
+              ytPlayer.playVideo();
+            }
+          },
+          onStateChange: function (e) {
+            if (!window.YT || !window.YT.PlayerState) return;
+            var S = window.YT.PlayerState;
+            if (e.data === S.PLAYING) {
+              wantPlay = false;
+              setPlayingState(true);
+            } else if (e.data === S.PAUSED) {
+              setPlayingState(false);
+            } else if (e.data === S.ENDED) {
+              setPlayingState(false);
+              playBtn.setAttribute("aria-label", "목소리 샘플 다시 듣기");
+              updateProgress(0, knownDuration);
+            }
+          },
+          onError: function () {
+            setPlayingState(false);
+            var title = player.querySelector(".player-title");
+            if (title) title.textContent = "유튜브에서 바로 듣기 (링크 열기)";
+          }
+        }
+      });
+    };
+
+    var tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScript = document.getElementsByTagName("script")[0];
+    if (firstScript && firstScript.parentNode) {
+      firstScript.parentNode.insertBefore(tag, firstScript);
+    } else {
+      document.head.appendChild(tag);
+    }
+
+    playBtn.addEventListener("click", function () {
+      if (!ytReady || !ytPlayer) {
+        wantPlay = !wantPlay;
+        setPlayingState(wantPlay);
+        return;
+      }
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
       }
     });
 
@@ -253,10 +315,10 @@
       var rect = wave.getBoundingClientRect();
       var ratio = (e.clientX - rect.left) / rect.width;
       ratio = Math.max(0, Math.min(1, ratio));
-      var d = audio.duration;
-      if (d && isFinite(d)) {
-        audio.currentTime = ratio * d;
-        paint();
+      var targetSec = ratio * knownDuration;
+      updateProgress(targetSec, knownDuration);
+      if (ytPlayer && ytReady && ytPlayer.seekTo) {
+        ytPlayer.seekTo(targetSec, true);
       }
     }
     wave.addEventListener("pointerdown", function (e) {
@@ -271,32 +333,29 @@
     wave.addEventListener("pointercancel", function () { seeking = false; });
 
     wave.addEventListener("keydown", function (e) {
-      var d = audio.duration || 0;
-      if (!d) return;
+      if (!ytPlayer || !ytReady) return;
+      var cur = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+      var target = cur;
       if (e.key === "ArrowRight") {
-        audio.currentTime = Math.min(d, audio.currentTime + 5);
+        target = Math.min(knownDuration, cur + 5);
       } else if (e.key === "ArrowLeft") {
-        audio.currentTime = Math.max(0, audio.currentTime - 5);
+        target = Math.max(0, cur - 5);
       } else if (e.key === "Home") {
-        audio.currentTime = 0;
+        target = 0;
       } else if (e.key === "End") {
-        audio.currentTime = d;
+        target = knownDuration;
       } else if (e.key === " " || e.key === "Enter") {
         playBtn.click();
         e.preventDefault();
+        return;
       } else {
         return;
       }
       e.preventDefault();
-      paint();
+      ytPlayer.seekTo(target, true);
+      updateProgress(target, knownDuration);
     });
 
-    paint();
-    if (audio.readyState >= 1) {
-      loaded = true;
-      if (tDur) tDur.textContent = fmt(audio.duration);
-    }
-    /* keep the true length visible even before metadata arrives */
-    if (!loaded && tDur) tDur.textContent = "0:48";
+    updateProgress(0, knownDuration);
   }
 })();
