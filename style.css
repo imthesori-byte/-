@@ -1532,6 +1532,102 @@ strong { font-weight: 600; }
   }
 }
 
+/* ---------- Recording Request Form ---------- */
+.request-box {
+  margin-top: 64px;
+  padding: clamp(26px, 4vw, 44px);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(197, 155, 95, 0.28);
+}
+.req-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.req-head h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 500;
+  color: #F6F1E7;
+  margin-top: 8px;
+}
+.req-sub {
+  font-size: 13.5px;
+  color: rgba(240, 236, 227, 0.72);
+  max-width: 44ch;
+  line-height: 1.65;
+}
+.req-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.req-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.req-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.req-form label span {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+.req-form input,
+.req-form select,
+.req-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  background: rgba(12, 15, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F6F1E7;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+.req-form input:focus,
+.req-form select:focus,
+.req-form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.req-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.req-submit {
+  padding: 14px 28px;
+  background: var(--gold);
+  color: #12151C;
+  border: none;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.req-submit:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+.req-hint {
+  font-size: 12.5px;
+  color: rgba(240, 236, 227, 0.65);
+}
+@media (max-width: 720px) {
+  .req-row { grid-template-columns: 1fr; }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
