@@ -35,7 +35,8 @@ screenshots/        데스크톱·모바일 검수 스크린샷
 ## 검색·AI 검색(GEO) 설정
 
 - `<head>`에 `Person` · `EducationalOrganization/LocalBusiness(더소리 BOOK&SPEECH)` · `Organization(한국낭독지도사협회)` · `Service(성우 녹음)` · `WebSite` · `FAQPage`를 `@graph` 하나로 묶은 JSON-LD를 넣었습니다.
-- JSON-LD의 FAQ 문답은 페이지 `#faq` 섹션의 실제 문장을 그대로 옮겨 만들었습니다(`work/build_jsonld.py`로 생성). 본문을 고치면 같은 방식으로 다시 뽑아 주세요.
+- JSON-LD의 FAQ 문답은 페이지 `#faq` 섹션의 실제 문장을 그대로 옮겨 만들었습니다(`documents/seo-tools/build_jsonld.py`로 생성). 본문을 고치면 `python3 documents/seo-tools/build_jsonld.py documents/hongseungpyo-site/index.html`로 다시 뽑고, `check_seo.py`로 검사해 주세요.
+- `og-cover.jpg`는 `documents/seo-tools/make_og_cover.py`로 만듭니다.
 - `canonical` · `og:*` · `twitter:*`는 모두 `https://imthesori-byte.github.io/-/` 절대 주소 기준입니다.
 - 수정 뒤에는 `?v=YYYYMMDD-N`으로 캐시 버전을 올려 확인합니다.
 
