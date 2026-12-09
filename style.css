@@ -1203,6 +1203,101 @@ strong { font-weight: 600; }
 }
 
 /* =========================================================
+   FAQ
+   ========================================================= */
+.faq {
+  background: var(--paper);
+  color: var(--text);
+  border-top: 1px solid var(--line-paper);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
+  gap: clamp(44px, 6vw, 104px);
+  align-items: start;
+}
+
+.faq-intro-col {
+  position: sticky;
+  top: calc(var(--head-h) + 48px);
+}
+
+.faq .sec-title { font-size: clamp(1.9rem, 3.2vw, 2.75rem); }
+
+.faq-lead {
+  margin-top: 30px;
+  max-width: 32ch;
+  font-size: 13.5px;
+  line-height: 1.95;
+  letter-spacing: 0.005em;
+  color: var(--text-dim);
+}
+.faq-lead a {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.faq-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-paper);
+}
+
+.faq-item {
+  padding: 30px 0 32px;
+  border-bottom: 1px solid var(--line-paper-soft);
+}
+.faq-item:last-child { border-bottom-color: var(--line-paper); }
+
+.faq-q {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: -0.02em;
+}
+.faq-no {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  line-height: 1.9;
+}
+
+.faq-a { margin-top: 14px; padding-left: 40px; }
+.faq-a p {
+  font-size: 13.8px;
+  line-height: 1.95;
+  color: #44474f;
+}
+.faq-a a {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+@media (max-width: 1000px) {
+  .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .faq-intro-col { position: static; }
+  .faq-lead { max-width: 46ch; margin-top: 22px; }
+}
+
+@media (max-width: 720px) {
+  .faq-q { grid-template-columns: 32px minmax(0, 1fr); font-size: 15.5px; }
+  .faq-a { padding-left: 0; margin-top: 10px; }
+  .faq-a p { font-size: 13.5px; }
+  .faq-item { padding: 24px 0 26px; }
+}
+
+/* =========================================================
    Contact
    ========================================================= */
 .contact {

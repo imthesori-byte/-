@@ -16,9 +16,11 @@ python3 -m http.server 8000
 ## 구성
 
 ```
-index.html          전체 페이지 (Hero · 프로필 · 방송 작품 · 강의 · 시 · 문의)
+index.html          전체 페이지 (Hero · 프로필 · 방송 작품 · 강의 · 시 · FAQ · 문의)
 style.css           디자인 전체 (색·타이포·레이아웃·반응형)
 app.js              헤더·모바일 메뉴·섹션 등장 효과·작품 탭 필터·목소리 플레이어
+robots.txt          검색엔진·AI 크롤러(GPTBot·PerplexityBot·Google-Extended 등) 허용 + Sitemap
+sitemap.xml         사이트맵 (https://imthesori-byte.github.io/-/)
 assets/
   portrait-hero.webp         Hero 프로필 (데스크톱)
   portrait-hero-mobile.webp  Hero 프로필 (모바일 전용 크롭)
@@ -26,8 +28,16 @@ assets/
   g-*.webp                   강의 섹션 갤러리 (부스·교실·콘솔·마이크·믹서·팝필터·나무 간판)
   voice-sample.mp3           실제 육성 48초 (쇼츠 「낭독할 때 목이 금방 잠기시죠?」에서 추출)
   fonts/                     Noto Serif KR 5종 + Pretendard 가변 폰트 (로컬 내장)
+  og-cover.jpg               SNS·메신저 공유 미리보기 (1200×630)
 screenshots/        데스크톱·모바일 검수 스크린샷
 ```
+
+## 검색·AI 검색(GEO) 설정
+
+- `<head>`에 `Person` · `EducationalOrganization/LocalBusiness(더소리 BOOK&SPEECH)` · `Organization(한국낭독지도사협회)` · `Service(성우 녹음)` · `WebSite` · `FAQPage`를 `@graph` 하나로 묶은 JSON-LD를 넣었습니다.
+- JSON-LD의 FAQ 문답은 페이지 `#faq` 섹션의 실제 문장을 그대로 옮겨 만들었습니다(`work/build_jsonld.py`로 생성). 본문을 고치면 같은 방식으로 다시 뽑아 주세요.
+- `canonical` · `og:*` · `twitter:*`는 모두 `https://imthesori-byte.github.io/-/` 절대 주소 기준입니다.
+- 수정 뒤에는 `?v=YYYYMMDD-N`으로 캐시 버전을 올려 확인합니다.
 
 ## 디자인 기준
 
