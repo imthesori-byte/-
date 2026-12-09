@@ -310,7 +310,7 @@ def render_post(post: dict, template: str) -> str:
     url = f"{COLUMNS_BASE}/posts/{post['slug']}.html"
     qa_html = "\n".join(
         '        <div class="qa-item">\n'
-        f'          <h3><span class="q-mark">Q.</span>{esc(item["q"])}</h3>\n'
+        f'          <h3><span class="q-mark">Q.</span> {esc(item["q"])}</h3>\n'
         f'          <p>{inline(item["a"])}</p>\n'
         "        </div>"
         for item in post.get("qa", [])
@@ -328,7 +328,20 @@ def render_post(post: dict, template: str) -> str:
             f'<a class="btn btn-gold" href="{esc(post["cta_form"])}" target="_blank" rel="noopener">신청 폼 열기</a>',
         )
 
-    short_title = post["title"] if len(post["title"]) <= 26 else post["title"][:24] + "…"
+    short_title = post["title"] if len(post["title"]) <= 20 else post["title"][:18] + "…"
+
+    if post.get("blog_url"):
+        origin_html = (
+            '        이 글은 네이버 블로그 원문 <a href="' + esc(post["blog_url"]) + '" '
+            'target="_blank" rel="noopener nofollow">「' + esc(post["title"]) + '」</a>을 '
+            "칼럼 아카이브로 정리한 글입니다.\n"
+            f"        처음 발행 {ko_date(post['date'])} · 최종 수정 {ko_date(post['updated'])}."
+        )
+    else:
+        origin_html = (
+            "        이 글은 칼럼 아카이브를 위해 새로 쓴 글입니다. "
+            f"처음 발행 {ko_date(post['date'])} · 최종 수정 {ko_date(post['updated'])}."
+        )
 
     mapping = {
         "TITLE": esc(post["title"]),
@@ -352,6 +365,7 @@ def render_post(post: dict, template: str) -> str:
         "BLOG_URL": esc(post.get("blog_url") or ""),
         "JSONLD": article_jsonld(post, {}),
         "CTA_BUTTONS": "\n          ".join(cta),
+        "ORIGIN": origin_html,
         "SITE_PREFIX": "../../",
         "COLUMNS_PREFIX": "../",
     }

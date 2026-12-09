@@ -171,6 +171,7 @@ img { max-width: 100%; height: auto; display: block; }
   line-height: 1.28;
   letter-spacing: -0.01em;
   color: var(--ink);
+  word-break: keep-all;
 }
 .hero h1 em {
   font-style: normal;
@@ -594,6 +595,7 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 11px 13px;
   text-align: left;
   vertical-align: top;
+  word-break: keep-all;
 }
 .prose th { background: var(--paper-2); font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
 .prose figure { margin: 1.8em 0; }
@@ -627,7 +629,7 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--ink);
   word-break: keep-all;
 }
-.qa-item h3 .q-mark { color: var(--gold-deep); margin-right: 6px; }
+.qa-item h3 .q-mark { color: var(--gold-deep); }
 .qa-item p { margin: 0; font-size: 0.97rem; line-height: 1.85; color: var(--ink-soft); word-break: keep-all; }
 
 /* author box */
@@ -761,6 +763,9 @@ img { max-width: 100%; height: auto; display: block; }
   .keybox { padding: 20px 20px 18px; }
   .prose { font-size: 1rem; line-height: 1.9; }
   .prose h2 { font-size: 1.24rem; }
+  .prose table { font-size: 0.86rem; }
+  .prose th, .prose td { padding: 9px 10px; }
+  .prose th { white-space: normal; }
   .authorbox { flex-direction: column; gap: 14px; padding: 22px; }
   .post-cta { padding: 22px; }
   .foot-inner { flex-direction: column; gap: 14px; }

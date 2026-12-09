@@ -24,7 +24,7 @@
   tabs.forEach(function (tab) {
     var cat = tab.getAttribute("data-cat");
     var badge = tab.querySelector(".tab-count");
-    if (badge) badge.textContent = countOf(cat);
+    if (badge) badge.textContent = " " + countOf(cat);
   });
 
   if (countFact) countFact.textContent = String(cards.length);
