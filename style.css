@@ -1292,7 +1292,7 @@ strong { font-weight: 600; }
 
 @media (max-width: 720px) {
   .faq-q { grid-template-columns: 32px minmax(0, 1fr); font-size: 15.5px; }
-  .faq-a { padding-left: 0; margin-top: 10px; }
+  .faq-a { padding-left: 32px; margin-top: 10px; }
   .faq-a p { font-size: 13.5px; }
   .faq-item { padding: 24px 0 26px; }
 }
