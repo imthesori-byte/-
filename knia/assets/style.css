@@ -703,14 +703,17 @@ html.js .site-header.is-open{
 .exam-news{
   margin-top:clamp(18px,2.4vw,26px);
   padding:24px;
-  display:grid; grid-template-columns:1.22fr 1fr; gap:clamp(20px,2.6vw,30px); align-items:center;
+  display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:clamp(20px,2.6vw,30px); align-items:center;
   background:#fff; border:1px solid rgba(19,34,56,.1); border-top:2px solid rgba(15,138,126,.55);
   box-shadow:0 12px 32px -20px rgba(19,34,56,.12);
 }
-.exam-news-media{ margin:0; }
+.exam-news-media{
+  margin:0; width:100%; max-width:470px; justify-self:center;
+}
 .exam-news-media img{
-  width:100%; height:auto; display:block;
+  width:100%; height:auto; aspect-ratio:4 / 5; display:block; object-fit:contain;
   border-radius:2px; border:1px solid rgba(19,34,56,.08);
+  box-shadow:0 22px 44px -30px rgba(19,34,56,.38);
 }
 .exam-news-media figcaption{
   margin-top:10px; font-size:11.4px; line-height:1.6; letter-spacing:.01em;
