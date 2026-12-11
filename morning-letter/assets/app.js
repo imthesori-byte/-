@@ -428,10 +428,11 @@
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var nameEl = $('#fName'), phoneEl = $('#fPhone'), emailEl = $('#fEmail');
       var data = {
-        name: ($('#fName') || {}).value.trim ? $('#fName').value.trim() : '',
-        phone: $('#fPhone') ? $('#fPhone').value.trim() : '',
-        email: $('#fEmail') ? $('#fEmail').value.trim() : '',
+        name: nameEl ? nameEl.value.trim() : '',
+        phone: phoneEl ? phoneEl.value.trim() : '',
+        email: emailEl ? emailEl.value.trim() : '',
         plan: planSelect ? planSelect.value : '',
         pay: $('#fPay') ? $('#fPay').value : '',
         start: $('#fStart') ? $('#fStart').value : '',

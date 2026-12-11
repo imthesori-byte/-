@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>임시 확인용 — 모바일 화면</title>
+<style>
+  body{margin:0;background:#e8e4dc;font-family:sans-serif}
+  .bar{position:sticky;top:0;z-index:5;background:#132238;color:#fff;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap}
+  .bar button{font:inherit;font-size:13px;padding:6px 10px;background:#2a3d58;color:#fff;border:0;border-radius:3px;cursor:pointer}
+  .stage{display:flex;justify-content:center;padding:18px}
+  .phone{width:390px;height:844px;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);background:#fff}
+  iframe{width:390px;height:844px;border:0}
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong style="font-size:13px;align-self:center;margin-right:8px">모바일 확인</strong>
+  <button data-go="top">맨 위</button>
+  <button data-go="#today">오늘의 편지</button>
+  <button data-go="#routine">루틴</button>
+  <button data-go="#archive">보관함</button>
+  <button data-go="#practice">연습</button>
+  <button data-go="#plans">상품</button>
+  <button data-go="#apply">신청</button>
+  <button data-go="#about">소개</button>
+</div>
+<div class="stage">
+  <div class="phone"><iframe id="ph" src="index.html"></iframe></div>
+</div>
+<script>
+  document.querySelector('.bar').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-go]');
+    if (!b) return;
+    var sel = b.getAttribute('data-go');
+    var doc = document.getElementById('ph').contentDocument;
+    if (sel === 'top') { doc.documentElement.scrollTop = 0; doc.body.scrollTop = 0; return; }
+    var el = doc.querySelector(sel);
+    if (el) el.scrollIntoView();
+  });
+</script>
+</body>
+</html>

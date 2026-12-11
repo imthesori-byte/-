@@ -34,8 +34,9 @@ body{
   margin:0;background:var(--ivory);color:var(--ink);
   font-family:var(--sans);font-size:17px;line-height:1.75;font-weight:400;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;
+  overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word;
 }
+[hidden]{display:none!important}
 body.is-locked{overflow:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
@@ -141,7 +142,7 @@ h2.section-title{
   font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.2vw,68px);
   line-height:1.24;letter-spacing:-.02em;margin:24px 0 0;
 }
-.hero h1 em{font-style:normal;color:var(--gold-light);display:block;font-size:.62em;letter-spacing:.02em;margin-top:10px;font-weight:400}
+.hero h1 em{font-style:normal;color:var(--gold-light);display:block;font-size:.5em;line-height:1.45;letter-spacing:.01em;margin-top:14px;font-weight:400;max-width:23ch}
 .hero-lede{color:rgba(247,242,232,.82);font-size:17px;line-height:1.9;margin-top:26px;max-width:48ch}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;padding-top:26px;border-top:1px solid rgba(247,242,232,.16);font-size:13.5px;color:rgba(247,242,232,.7)}
@@ -501,6 +502,14 @@ table.compare .price-row td{font-family:var(--serif);font-size:15px;font-weight:
 .modal-body table th,.modal-body table td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
 .modal-body table th{background:rgba(19,34,56,.04);color:var(--navy);font-weight:500;white-space:nowrap}
 
+/* ---------- interlude ---------- */
+.interlude{background:var(--ivory);padding:84px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.interlude-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:60px;align-items:center}
+.interlude-media img{width:100%;max-height:430px;object-fit:cover;border-radius:2px;box-shadow:var(--shadow-md)}
+.interlude-copy blockquote{font-family:var(--serif);font-size:clamp(23px,3vw,34px);line-height:1.62;color:var(--navy);margin:18px 0;letter-spacing:-.01em}
+.interlude-copy .lede{font-size:15px;line-height:1.95;color:var(--ink-soft);max-width:44ch}
+.interlude-copy .btn{margin-top:26px}
+
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.is-in{opacity:1;transform:none}
@@ -522,7 +531,7 @@ table.compare .price-row td{font-family:var(--serif);font-size:15px;font-weight:
   .nav-link::after{display:none}
   .nav-cta{margin-top:18px;justify-content:center}
   .nav-toggle{display:flex}
-  .today-grid,.practice-grid,.apply-grid,.about-grid,.unlock-inner{grid-template-columns:minmax(0,1fr);gap:40px}
+  .today-grid,.practice-grid,.apply-grid,.about-grid,.unlock-inner,.interlude-inner{grid-template-columns:minmax(0,1fr);gap:40px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .step .step-arrow{display:none}
   .plans{grid-template-columns:minmax(0,1fr);gap:18px}
