@@ -24,6 +24,7 @@
       var open = navToggle.getAttribute('aria-expanded') === 'true';
       navToggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('is-open', !open);
+      document.body.classList.toggle('is-locked', !open);
       var label = $('.sr-only', navToggle);
       if (label) label.textContent = open ? '메뉴 열기' : '메뉴 닫기';
     });
@@ -31,6 +32,7 @@
       if (e.target.closest('a')) {
         navToggle.setAttribute('aria-expanded', 'false');
         nav.classList.remove('is-open');
+        document.body.classList.remove('is-locked');
         var label = $('.sr-only', navToggle);
         if (label) label.textContent = '메뉴 열기';
       }
