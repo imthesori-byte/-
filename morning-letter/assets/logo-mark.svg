@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="홍승표의 아침 낭독 편지">
+  <circle cx="32" cy="32" r="31" fill="#0D1A2B" stroke="#D9BE86" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="26.5" fill="none" stroke="#D9BE86" stroke-width="0.7" opacity="0.55"/>
+  <text x="32" y="41.5" text-anchor="middle" font-family="Georgia,'Noto Serif KR',serif" font-size="25" fill="#D9BE86">아</text>
+</svg>
