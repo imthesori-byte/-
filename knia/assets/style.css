@@ -545,6 +545,7 @@ html.js .site-header.is-open{
 .grade-sched dd strong{ font-weight:600; font-size:13.4px; color:var(--ivory); letter-spacing:.005em; }
 .grade .text-link{ color:var(--gold-soft); }
 .grade .text-link:hover{ color:#F0DCB4; }
+.grade-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 22px; }
 
 .duty{
   margin-top:clamp(32px,4vw,48px);
@@ -638,6 +639,75 @@ html.js .site-header.is-open{
 .pending h3{ font-size:1rem; margin-bottom:6px; }
 .pending-tag{ justify-self:start; }
 .pending p{ font-size:13.2px; line-height:1.8; color:var(--muted); font-weight:300; }
+
+/* 2027년 1월 개강 일정 — 2급 1기 금요반 · 2급 2기 수요 저녁반 나란히 */
+.open-2027{
+  margin-top:clamp(26px,3.4vw,40px);
+  padding:clamp(22px,2.8vw,32px);
+  border:1px dashed rgba(184,134,59,.5);
+  background:rgba(184,134,59,.06);
+}
+.open-2027-head{
+  display:grid; grid-template-columns:auto 1fr; gap:14px 20px; align-items:start;
+}
+.open-2027-head h3{ font-size:1.06rem; color:var(--navy); margin-bottom:6px; }
+.open-2027-head p{ font-size:13.2px; line-height:1.8; color:var(--muted); font-weight:300; }
+.open-2027-grid{
+  margin-top:20px;
+  display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch;
+}
+.open-card{
+  display:flex; flex-direction:column;
+  padding:24px 24px 22px;
+  background:#fff; border:1px solid rgba(19,34,56,.1);
+  border-top:2px solid rgba(19,34,56,.18);
+  box-shadow:0 24px 48px -44px rgba(19,34,56,.55);
+}
+.open-card--new{ border-top-color:var(--teal); background:linear-gradient(180deg, rgba(15,138,126,.055) 0%, #fff 46%); }
+.open-card-kicker{
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px;
+  font-size:10.4px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--gold-ink); font-weight:600;
+}
+.open-card--new .open-card-kicker{ color:var(--teal-ink); }
+.open-card-new{
+  padding:2px 7px 1px;
+  font-size:10px; letter-spacing:.06em; font-weight:600;
+  color:#fff; background:var(--teal); border-radius:2px; text-transform:none;
+}
+.open-card-title{
+  margin-top:8px;
+  font-size:1.14rem; line-height:1.45; letter-spacing:-.02em; color:var(--navy);
+}
+.open-card-title span{ color:var(--teal-ink); }
+.open-card-facts{
+  margin:16px 0 0;
+  border-top:1px solid rgba(19,34,56,.1);
+}
+.open-card-facts > div{
+  display:grid; grid-template-columns:46px 1fr; gap:10px;
+  padding:8px 0; border-bottom:1px solid rgba(19,34,56,.08);
+}
+.open-card-facts > div:last-child{ border-bottom:0; }
+.open-card-facts dt{ padding-top:2px; font-size:11px; letter-spacing:.06em; color:var(--gold-ink); }
+.open-card--new .open-card-facts dt{ color:var(--teal-ink); }
+.open-card-facts dd{
+  margin:0; font-size:13px; line-height:1.68; color:#39495B; font-weight:300;
+  letter-spacing:-.005em;
+}
+.open-card-facts dd strong{ font-weight:600; font-size:13.8px; color:var(--navy); letter-spacing:0; }
+.open-card-meta{
+  margin-top:14px; padding-top:12px;
+  border-top:1px solid rgba(19,34,56,.1);
+  font-size:11.8px; color:var(--muted);
+}
+.open-card .text-link{ margin-top:auto; padding-top:14px; }
+.open-2027-foot{
+  margin-top:18px; padding-top:16px;
+  border-top:1px dashed rgba(184,134,59,.45);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 20px;
+  font-size:12.8px; line-height:1.7; color:var(--muted); font-weight:300;
+}
 
 /* ==========================================================================
    대학 · 공공기관 양성과정 운영
@@ -1220,6 +1290,8 @@ html.js [data-reveal].is-in{ opacity:1; transform:none; }
   .method-figure img{ aspect-ratio:16 / 10; }
   .contact-grid{ grid-template-columns:1fr; }
   .pending{ grid-template-columns:1fr; align-items:start; gap:14px; }
+  .open-2027-head{ grid-template-columns:1fr; gap:12px; }
+  .open-2027-grid{ grid-template-columns:1fr; }
   .cohort-banner{ grid-template-columns:1fr; gap:18px; padding:18px; }
   .exam-news{ grid-template-columns:1fr; gap:18px; padding:18px; }
   .program-note{ grid-template-columns:1fr; align-items:start; gap:20px; }
@@ -1310,6 +1382,10 @@ html.js [data-reveal].is-in{ opacity:1; transform:none; }
   .hero-open{ flex-direction:column; gap:8px; padding:12px 15px; }
   .hero-open-tag{ margin-top:0; }
   .hero-open-row{ font-size:11.7px; }
+  .open-2027{ padding:20px 18px; }
+  .open-card{ padding:20px 18px; }
+  .open-card-facts > div{ grid-template-columns:40px 1fr; gap:8px; }
+  .open-2027-foot{ flex-direction:column; align-items:flex-start; }
   .hero-actions .btn{ flex:1 1 100%; }
   .btn{ padding:14px 22px; }
   .cta-row .btn{ flex:1 1 100%; }
