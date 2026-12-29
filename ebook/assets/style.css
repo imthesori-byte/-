@@ -453,6 +453,21 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
 .coach-note{margin-top:28px;font-size:13.5px;color:#D2BDA2;text-align:center;}
 .coach-note a{color:#FFF3DD;text-decoration:underline;text-underline-offset:3px;}
 
+/* 함께 보면 좋은 책 */
+.book-pick{
+  display:flex;align-items:center;gap:20px;margin-top:22px;padding:22px 26px;border-radius:14px;
+  background:rgba(255,248,236,.08);border:1px solid rgba(200,169,126,.5);
+  color:#FFF8EC;text-decoration:none;transition:background-color .2s, transform .2s;
+}
+.book-pick:hover{background:rgba(255,248,236,.14);transform:translateY(-2px);}
+.book-pick-copy{flex:1 1 auto;min-width:0;}
+.book-pick-tag{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-bottom:4px;}
+.book-pick-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.4;}
+.book-pick-desc{margin-top:4px;font-size:14px;line-height:1.7;color:#E6D4BC;}
+.book-pick-side{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;gap:4px;align-items:flex-end;}
+.book-pick-price{font-size:19px;font-weight:800;color:#FFF3DD;letter-spacing:-.01em;}
+.book-pick-go{font-size:13.5px;font-weight:700;color:var(--gold);white-space:nowrap;}
+
 /* ── FAQ ────────────────────────────────────────────────── */
 .faq-list{border-top:2px solid var(--burg);}
 .faq-item{border-bottom:1px solid var(--line);}
@@ -647,6 +662,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
   .preview-item{padding:7px 7px 10px;}
   .preview-cap{font-size:13px;padding-top:8px;}
   .toc-subs{column-count:1;}
+  .book-pick{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 20px;}
+  .book-pick-side{align-items:flex-start;text-align:left;}
   .toc-title{font-size:16.5px;}
   .spec-card dl{grid-template-columns:minmax(0,1fr);}
   .order-form{padding:26px 20px 22px;}
