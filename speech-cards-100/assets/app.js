@@ -228,6 +228,7 @@
   function readOrder() {
     var fd = new FormData(form);
     return {
+      product: clean(fd.get('주문상품')),
       name: clean(fd.get('성함')),
       phone: clean(fd.get('연락처')),
       email: clean(fd.get('이메일')),
@@ -240,7 +241,7 @@
   function buildSummary(d) {
     return [
       '[스피치 카드 100선 주문] 새해·행사 즉시 스피치 카드 100선',
-      '상품: 새해·행사 즉시 스피치 카드 100선 (v1 일반판) · A4 106쪽 PDF · 24,000원 (VAT 포함)',
+      '상품: ' + (d.product || '새해·행사 즉시 스피치 카드 100선 (v1.1 네이비판) · A4 106쪽 PDF · 24,000원 (VAT 포함)'),
       '성함: ' + d.name,
       '연락처: ' + d.phone,
       'PDF 받을 이메일: ' + d.email,
@@ -282,6 +283,10 @@
     return b;
   }
 
+  function orderAmountText(summary) {
+    return summary && summary.indexOf('3종 세트') !== -1 ? '49,000원' : '24,000원';
+  }
+
   function renderResult(kind, summary) {
     if (!resultBox) return;
     resultBox.hidden = false;
@@ -297,9 +302,9 @@
 
     var p = document.createElement('p');
     if (kind === 'ok') {
-      p.innerHTML = '주문서를 받았습니다. 아직 입금 전이라면 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 <strong>24,000원</strong>을 입금해 주세요. 입금이 확인되면 <strong>24시간 이내</strong>에 신청하신 이메일로 PDF를 보내 드립니다.';
+      p.innerHTML = '주문서를 받았습니다. 아직 입금 전이라면 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 <strong>' + orderAmountText(summary) + '</strong>을 입금해 주세요. 입금이 확인되면 <strong>24시간 이내</strong>에 신청하신 이메일로 PDF를 보내 드립니다.';
     } else {
-      p.innerHTML = '작성하신 주문 내용은 아래에 그대로 정리되어 있습니다. <strong>주문서 복사</strong>로 복사해 문자(<a href="sms:01052748963">010-5274-8963</a>)로 보내시거나, <strong>메일로 보내기</strong>로 ' + ORDER_EMAIL + '에 보내 주세요. 입금은 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 24,000원을 하시면 됩니다.';
+      p.innerHTML = '작성하신 주문 내용은 아래에 그대로 정리되어 있습니다. <strong>주문서 복사</strong>로 복사해 문자(<a href="sms:01052748963">010-5274-8963</a>)로 보내시거나, <strong>메일로 보내기</strong>로 ' + ORDER_EMAIL + '에 보내 주세요. 입금은 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 ' + orderAmountText(summary) + '을 하시면 됩니다.';
     }
     card.appendChild(p);
 
@@ -391,7 +396,7 @@
       _template: 'table',
       _captcha: 'false',
       _replyto: d.email,
-      '상품': '새해·행사 즉시 스피치 카드 100선 (v1 일반판) · A4 106쪽 PDF · 24,000원 (VAT 포함)',
+      '상품': d.product || '새해·행사 즉시 스피치 카드 100선 (v1.1 네이비판) · A4 106쪽 PDF · 24,000원 (VAT 포함)',
       '성함': d.name,
       '연락처': d.phone,
       '이메일': d.email,

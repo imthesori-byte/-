@@ -1943,3 +1943,91 @@ strong { font-weight: 600; }
   .reveal { opacity: 1; transform: none; }
   .strip-track { animation: none; }
 }
+
+/* =========================================================
+   카드 100선 3종 세트 (49,000원) 번들 안내 — #ebooks
+   ========================================================= */
+.ebook-bundle {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-top: 34px;
+  padding: 26px 30px;
+  border-radius: 18px;
+  border: 1px solid rgba(197, 155, 95, 0.5);
+  background: linear-gradient(135deg, rgba(197, 155, 95, 0.16) 0%, rgba(250, 247, 242, 0.06) 55%, rgba(197, 155, 95, 0.08) 100%);
+  color: var(--text-on-ink);
+}
+.ebook-bundle-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft);
+  margin-bottom: 6px;
+}
+.ebook-bundle-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(21px, 2.2vw, 27px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+.ebook-bundle-title strong { color: var(--gold-soft); font-weight: 700; }
+.ebook-bundle-off {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: 3px;
+}
+.ebook-bundle-desc {
+  margin-top: 8px;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-on-ink-dim);
+}
+.ebook-bundle-desc b { color: var(--gold-soft); font-weight: 600; }
+.ebook-bundle-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ebook-bundle-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(197, 155, 95, 0.42);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--paper);
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.ebook-bundle-links a:hover { border-color: var(--gold); background: rgba(197, 155, 95, 0.16); }
+.ebook-bundle-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.ebook-bundle-cta:hover { background: var(--gold-soft); transform: translateY(-2px); }
+@media (max-width: 720px) {
+  .ebook-bundle { padding: 22px 20px; }
+  .ebook-bundle-cta { width: 100%; justify-content: center; }
+}

@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cover.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261230a">
+<link rel="stylesheet" href="assets/style.css?v=20261230b">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -241,7 +241,7 @@
         <a class="btn btn--gold" href="#order">계좌이체 주문하기</a>
         <a class="btn btn--ghost" href="#preview">미리보기 보기</a>
       </div>
-      <p class="hero-note">무통장 계좌이체 · 카카오뱅크 3333-05-9247477(예금주 홍승표) · 입금 후 주문서 제출 · 카드결제 오픈 예정</p>
+      <p class="hero-note">무통장 계좌이체 · 카카오뱅크 3333-05-9247477(예금주 홍승표) · 입금 후 주문서 제출 · 카드결제 오픈 예정<br>카드 100선 3종 세트 <strong>49,000원</strong>(정가 72,000원 · 32% 할인) — <a href="#order">주문 안내 보기</a></p>
     </div>
   </div>
 </section>
@@ -620,6 +620,17 @@
 
     <div class="order-grid">
       <div class="order-info">
+        <div class="bundle-box reveal">
+          <p class="bundle-tag">SET · 카드 100선 3종 세트</p>
+          <p class="bundle-title">카드 100선 3종 세트 <strong>49,000원</strong> <span class="bundle-off">정가 72,000원 · 32% 할인</span></p>
+          <p class="bundle-desc">시리즈 01 「새해·행사 즉시 스피치 카드 100선」(v1.1 네이비판) · 시리즈 02 『성우 공채 실전 단문 연기 카드 100선』 · 시리즈 03 『고전이 살아나는 목소리』(v1.1 포레스트판) — 카드 100선 세 권을 한 번에 받아 보시는 세트입니다. 주문서의 <b>주문 상품</b>에서 ‘카드 100선 3종 세트’를 고르시고 <b>49,000원</b>을 입금해 주세요.</p>
+          <ul class="bundle-list">
+            <li><span>단품 1권</span><b>24,000원</b></li>
+            <li><span>3종 세트 · 3권</span><b>49,000원</b></li>
+            <li><span>정가 합계</span><b>72,000원<small>32% 할인</small></b></li>
+          </ul>
+        </div>
+
         <div class="pay-box reveal">
           <p class="pay-label">결제 방법 · 입금 계좌</p>
           <p class="pay-title">무통장 계좌이체</p>
@@ -680,7 +691,15 @@
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <h3 class="form-title">주문서</h3>
-          <p class="form-sub">「성우 공채 실전 단문 연기 카드 100선」 A4 107쪽 PDF · 24,000원</p>
+          <p class="form-sub">『성우 공채 실전 단문 연기 카드 100선』 · A4 107쪽 PDF · 24,000원 · 3종 세트 49,000원</p>
+
+          <div class="field">
+            <label for="f-product">주문 상품 <span class="req">(필수)</span></label>
+            <select id="f-product" name="주문상품" required>
+              <option value="단품 · 『성우 공채 실전 단문 연기 카드 100선』 · 24,000원">『성우 공채 실전 단문 연기 카드 100선』 — 단품 24,000원</option>
+              <option value="카드 100선 3종 세트 (시리즈 01·02·03) — 49,000원 (정가 72,000원)">카드 100선 3종 세트 (시리즈 01·02·03) — 49,000원 (정가 72,000원 · 32% 할인)</option>
+            </select>
+          </div>
 
           <div class="form-row">
             <div class="field">
@@ -770,7 +789,7 @@
         <span class="series-go">자세히 보기 →</span>
       </a>
       <a class="series-card reveal" href="../speech-cards-100/">
-        <figure class="series-thumb"><img src="../speech-cards-100/assets/cover.webp" alt="「새해·행사 즉시 스피치 카드 100선」 표지 — 딥 버건디 바탕에 책 표지와 카드 목업" width="1304" height="976" loading="lazy" decoding="async"></figure>
+        <figure class="series-thumb"><img src="../speech-cards-100/assets/cover.webp" alt="「새해·행사 즉시 스피치 카드 100선」 표지 — 딥 네이비 바탕에 책 표지와 카드 목업" width="1304" height="976" loading="lazy" decoding="async"></figure>
         <div class="series-body">
           <p class="series-tag">THE SORI | VOICE ACTING CARDS SERIES 01</p>
           <p class="series-title">「새해·행사 즉시 스피치 카드 100선」</p>
@@ -779,7 +798,7 @@
         <span class="series-go">자세히 보기 →</span>
       </a>
       <a class="series-card reveal" href="../classic-cards-100/">
-        <figure class="series-thumb"><img src="../classic-cards-100/assets/cover.webp" alt="『고전이 살아나는 목소리』 표지 — 딥 버건디 바탕에 책 표지와 카드 목업" width="1304" height="976" loading="lazy" decoding="async"></figure>
+        <figure class="series-thumb"><img src="../classic-cards-100/assets/cover.webp" alt="『고전이 살아나는 목소리』 표지 — 딥 포레스트 그린 바탕에 책 표지와 카드 목업" width="1304" height="976" loading="lazy" decoding="async"></figure>
         <div class="series-body">
           <p class="series-tag">THE SORI | VOICE ACTING CARDS SERIES 03</p>
           <p class="series-title">『고전이 살아나는 목소리』</p>
@@ -1059,6 +1078,6 @@
   <p class="tpl-foot">사업자: 더소리북앤스피치화술교습소 · 대표 홍승표 · 사업자등록번호 277-16-01390 · 통신판매업 신고 진행 중(남양주시청) · 경기도 남양주시 다산중앙로 109, 한강르네상스빌딩 309-1호 · 031-556-8963 · hkvoice@naver.com</p>
 </template>
 
-<script src="assets/app.js?v=20261230a" defer></script>
+<script src="assets/app.js?v=20261230b" defer></script>
 </body>
 </html>
