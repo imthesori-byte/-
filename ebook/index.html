@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/cover.webp">
-<link rel="stylesheet" href="assets/style.css?v=20261229a">
+<link rel="stylesheet" href="assets/style.css?v=20261229b">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -102,7 +102,7 @@
         {
           "@type": "Question",
           "name": "어떻게 주문하고 받을 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "이 페이지의 주문서에 성함·연락처·PDF 받을 이메일을 남겨 주시면 입금 계좌를 문자나 이메일로 안내해 드립니다. 안내받은 계좌로 14,000원을 무통장 입금하시면, 입금 확인 후 24시간 이내에 신청하신 이메일로 PDF 파일을 보내 드립니다. 카드결제(토스페이먼츠 링크페이)는 연동을 준비 중입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "이 페이지의 주문하기 영역에 안내된 계좌(카카오뱅크 3333-05-9247477, 예금주 홍승표)로 14,000원을 무통장 입금하신 뒤 주문서에 성함·연락처·PDF 받을 이메일을 남겨 주세요. 입금이 확인되면 24시간 이내에 신청하신 이메일로 PDF 파일을 보내 드립니다. 카드결제(토스페이먼츠 링크페이)는 연동을 준비 중입니다." }
         },
         {
           "@type": "Question",
@@ -195,7 +195,7 @@
         <a class="btn btn--gold" href="#order">계좌이체 주문하기</a>
         <a class="btn btn--ghost" href="#preview">미리보기 보기</a>
       </div>
-      <p class="hero-note">무통장 계좌이체 접수 · 주문 확인 후 입금 계좌를 문자·메일로 안내 · 카드결제 오픈 예정</p>
+      <p class="hero-note">무통장 계좌이체 · 카카오뱅크 3333-05-9247477(예금주 홍승표) · 입금 후 주문서 제출 · 카드결제 오픈 예정</p>
     </div>
   </div>
 </section>
@@ -501,27 +501,43 @@
     <div class="section-head reveal">
       <p class="eyebrow">ORDER</p>
       <h2>주문하기</h2>
-      <p class="lede">아래 주문서를 보내 주시면 <strong>입금 계좌</strong>를 문자·이메일로 안내해 드립니다. 안내받은 계좌로 14,000원을 무통장 입금하시면, 입금 확인 후 24시간 이내에 신청하신 이메일로 PDF를 보내 드립니다.</p>
+      <p class="lede">아래 <strong>입금 계좌</strong>(카카오뱅크 3333-05-9247477 · 예금주 홍승표)로 14,000원을 무통장 입금하신 뒤 주문서를 보내 주시면, 입금 확인 후 24시간 이내에 신청하신 이메일로 PDF를 보내 드립니다.</p>
     </div>
 
     <div class="order-grid">
       <div class="order-info">
         <div class="pay-box reveal">
-          <p class="pay-label">결제 방법</p>
+          <p class="pay-label">결제 방법 · 입금 계좌</p>
           <p class="pay-title">무통장 계좌이체</p>
-          <p class="pay-desc">주문 접수 후 입금 계좌를 개별 안내해 드립니다.</p>
+          <p class="pay-desc">아래 계좌로 14,000원을 입금하신 뒤 주문서를 보내 주세요.</p>
+
+          <div class="acct-box">
+            <div class="acct-top">
+              <span class="acct-bank">카카오뱅크</span>
+              <span class="acct-holder">예금주 <strong>홍승표</strong></span>
+            </div>
+            <p class="acct-num" id="accountNumber">3333-05-9247477</p>
+            <div class="acct-bottom">
+              <p class="acct-amount"><span>입금 금액</span> <strong>14,000원</strong> <small>(VAT 포함)</small></p>
+              <button class="btn btn--burg btn--sm acct-copy" type="button" id="copyAccountBtn" data-copy-account aria-label="입금 계좌번호 3333-05-9247477 복사">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                <span class="acct-copy-label">계좌 복사</span>
+              </button>
+            </div>
+            <p class="acct-toast" id="acctToast" role="status" aria-live="polite"></p>
+          </div>
+
           <p class="badge-soon"><span aria-hidden="true"></span>카드결제 오픈 예정 · 현재 계좌이체 접수 중</p>
-          <p class="pay-price">14,000원 <small>(VAT 포함)</small></p>
         </div>
 
         <ol class="steps reveal">
           <li>
             <span class="step-n" aria-hidden="true">1</span>
-            <div><h4>주문서 제출</h4><p>주문서에 성함·연락처·PDF 받을 이메일을 적어 보내 주세요.</p></div>
+            <div><h4>입금 계좌로 14,000원 이체</h4><p>카카오뱅크 <strong>3333-05-9247477</strong>(예금주 홍승표)로 14,000원을 입금해 주세요.</p></div>
           </li>
           <li>
             <span class="step-n" aria-hidden="true">2</span>
-            <div><h4>입금 계좌 안내 · 14,000원 이체</h4><p>남겨 주신 연락처·이메일로 입금 계좌를 안내해 드립니다. 안내받은 계좌로 14,000원을 이체해 주세요.</p></div>
+            <div><h4>주문서 제출</h4><p>성함·연락처·PDF 받을 이메일을 적어 보내 주세요. 입금자명이 다르면 입금자명 칸에 적어 주세요.</p></div>
           </li>
           <li>
             <span class="step-n" aria-hidden="true">3</span>
@@ -585,7 +601,7 @@
           </label>
 
           <button class="btn btn--burg btn--block" id="submitBtn" type="submit">주문서 제출하기</button>
-          <p class="form-note">제출하시면 주문서가 hkvoice@naver.com으로 전달됩니다. 이 페이지는 입금 계좌를 자동으로 안내하지 않으며, 확인 후 문자·이메일로 안내해 드립니다.</p>
+          <p class="form-note">제출하시면 주문서가 hkvoice@naver.com으로 전달됩니다. 아직 입금 전이라면 위 계좌(카카오뱅크 3333-05-9247477 · 예금주 홍승표)로 14,000원을 먼저 입금해 주세요.</p>
         </form>
 
         <div class="order-result" id="orderResult" hidden aria-live="polite"></div>
@@ -640,7 +656,7 @@
       </details>
       <details class="faq-item reveal">
         <summary>어떻게 주문하고 받을 수 있나요?</summary>
-        <div class="faq-a"><p>이 페이지의 주문서에 성함·연락처·PDF 받을 이메일을 남겨 주시면 입금 계좌를 문자나 이메일로 안내해 드립니다. 안내받은 계좌로 14,000원을 무통장 입금하시면, 입금 확인 후 24시간 이내에 신청하신 이메일로 PDF 파일을 보내 드립니다. 카드결제(토스페이먼츠 링크페이)는 연동을 준비 중입니다.</p></div>
+        <div class="faq-a"><p>이 페이지의 주문하기 영역에 안내된 계좌(카카오뱅크 3333-05-9247477, 예금주 홍승표)로 14,000원을 무통장 입금하신 뒤 주문서에 성함·연락처·PDF 받을 이메일을 남겨 주세요. 입금이 확인되면 24시간 이내에 신청하신 이메일로 PDF 파일을 보내 드립니다. 카드결제(토스페이먼츠 링크페이)는 연동을 준비 중입니다.</p></div>
       </details>
       <details class="faq-item reveal">
         <summary>분량과 형식은 어떻게 되나요?</summary>
@@ -771,19 +787,19 @@
   <table>
     <thead><tr><th>상품</th><th>규격</th><th>가격</th><th>전달 방법</th></tr></thead>
     <tbody>
-      <tr><td>『소심한 성우의 말하기 수업』</td><td>A4 67쪽 PDF 1개 (약 4.9MB)</td><td>14,000원 (VAT 포함)</td><td>주문서 접수 → 입금 계좌 안내 → 입금 확인 후 24시간 이내 이메일 발송</td></tr>
+      <tr><td>『소심한 성우의 말하기 수업』</td><td>A4 67쪽 PDF 1개 (약 4.9MB)</td><td>14,000원 (VAT 포함)</td><td>입금 → 주문서 접수 → 입금 확인 후 24시간 이내 이메일 발송</td></tr>
     </tbody>
   </table>
   <h4>제5조 (주문과 계약의 성립)</h4>
   <ol>
-    <li>구매자는 주문서에 성함·연락처·이메일 등을 기재하여 주문을 신청합니다.</li>
-    <li>회사는 접수 내용을 확인한 뒤 입금 계좌를 안내하며, 입금이 확인된 때에 계약이 성립합니다.</li>
+    <li>구매자는 판매 페이지에 안내된 입금 계좌로 상품 대금을 입금하고, 주문서에 성함·연락처·이메일 등을 기재하여 주문을 신청합니다.</li>
+    <li>회사는 입금 내역과 주문서를 대조하여 확인하며, 입금이 확인된 때에 계약이 성립합니다.</li>
     <li>회사는 다음 각 호의 경우 주문을 승낙하지 않거나 사후에 계약을 해지할 수 있습니다. ① 신청 내용에 허위가 있는 경우 ② 타인의 명의·결제 수단을 도용한 경우 ③ 상품 운영을 방해한 경우</li>
   </ol>
   <h4>제6조 (대금의 지급)</h4>
   <ol>
     <li>상품의 판매가는 14,000원(VAT 포함)입니다.</li>
-    <li>현재 결제 수단은 무통장 계좌이체이며, 입금 계좌는 주문 확인 후 구매자가 남긴 연락처·이메일로 개별 안내합니다.</li>
+    <li>현재 결제 수단은 무통장 계좌이체이며, 입금 계좌는 카카오뱅크 3333-05-9247477(예금주 홍승표)입니다. 구매자는 입금자명을 성함과 같게 하거나, 다를 경우 주문서의 입금자명 칸에 적어 주어야 합니다.</li>
     <li>카드결제 등 전자결제 수단은 결제 대행사(토스페이먼츠) 연동 준비가 끝나는 대로 페이지에 안내합니다.</li>
   </ol>
   <h4>제7조 (상품의 전달)</h4>
@@ -823,7 +839,7 @@
   </ul>
   <h4>2. 개인정보의 수집·이용 목적</h4>
   <ul class="dot">
-    <li>주문 확인과 입금 계좌 안내</li>
+    <li>주문 접수 확인과 입금자명 대조</li>
     <li>입금 확인과 PDF 파일 발송</li>
     <li>주문·환불 문의 응대와 주요 안내 전달</li>
   </ul>
@@ -888,6 +904,6 @@
   <p class="tpl-foot">사업자: 더소리북앤스피치화술교습소 · 대표 홍승표 · 사업자등록번호 277-16-01390 · 통신판매업 신고 진행 중(남양주시청) · 경기도 남양주시 다산중앙로 109, 한강르네상스빌딩 309-1호 · 031-556-8963 · hkvoice@naver.com</p>
 </template>
 
-<script src="assets/app.js?v=20261229a" defer></script>
+<script src="assets/app.js?v=20261229b" defer></script>
 </body>
 </html>

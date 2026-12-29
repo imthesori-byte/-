@@ -336,6 +336,37 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;back
 .pay-price{margin-top:18px;font-size:30px;font-weight:800;color:#FFF3DD;letter-spacing:-.02em;}
 .pay-price small{font-size:14px;font-weight:500;color:#D9C4A5;}
 
+/* 입금 계좌 카드 (pay-box 안) */
+.acct-box{
+  margin-top:18px;padding:16px 20px 14px;border-radius:13px;
+  background:var(--paper);color:var(--ink);
+  border:1px solid rgba(200,169,126,.7);
+  box-shadow:0 10px 24px rgba(20,6,8,.24);
+}
+.acct-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.acct-bank{font-size:15.5px;font-weight:800;color:var(--burg);letter-spacing:-.01em;line-height:1.4;}
+.acct-bank::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:7px;vertical-align:1px;}
+.acct-holder{font-size:13.5px;color:var(--muted);line-height:1.4;}
+.acct-holder strong{color:var(--ink);font-weight:700;}
+.acct-num{
+  margin:4px 0 2px;font-family:var(--sans);font-weight:800;
+  font-size:clamp(24px,5.6vw,31px);line-height:1.28;letter-spacing:.015em;
+  color:var(--burg-deep);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.acct-bottom{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);
+}
+.acct-amount{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+.acct-amount span{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--gold-deep);margin-right:3px;}
+.acct-amount strong{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.acct-amount small{font-size:11.5px;font-weight:400;color:var(--muted);}
+.acct-copy{padding:10px 17px;font-size:13.5px;box-shadow:0 6px 16px rgba(62,19,24,.24);}
+.acct-copy svg{flex:none;}
+[data-copy-account].is-copied{background:var(--gold);color:var(--burg-deep);}
+.acct-toast{font-size:12.8px;font-weight:700;color:var(--burg);margin-top:8px;line-height:1.5;}
+.acct-toast:empty{display:none;}
+
 .steps{display:flex;flex-direction:column;gap:16px;margin-bottom:24px;}
 .steps li{display:flex;gap:14px;align-items:flex-start;}
 .step-n{

@@ -297,9 +297,9 @@
 
     var p = document.createElement('p');
     if (kind === 'ok') {
-      p.innerHTML = '보내 주신 연락처·이메일로 <strong>입금 계좌</strong>를 안내해 드립니다. 안내받은 계좌로 <strong>14,000원</strong>을 입금해 주시면, 확인 후 <strong>24시간 이내</strong>에 신청하신 이메일로 PDF를 보내 드립니다.';
+      p.innerHTML = '주문서를 받았습니다. 아직 입금 전이라면 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 <strong>14,000원</strong>을 입금해 주세요. 입금이 확인되면 <strong>24시간 이내</strong>에 신청하신 이메일로 PDF를 보내 드립니다.';
     } else {
-      p.innerHTML = '작성하신 주문 내용은 아래에 그대로 정리되어 있습니다. <strong>주문서 복사</strong>로 복사해 문자(<a href="tel:0315568963">031-556-8963</a>)로 보내시거나, <strong>메일로 보내기</strong>로 ' + ORDER_EMAIL + '에 보내 주세요.';
+      p.innerHTML = '작성하신 주문 내용은 아래에 그대로 정리되어 있습니다. <strong>주문서 복사</strong>로 복사해 문자(<a href="tel:0315568963">031-556-8963</a>)로 보내시거나, <strong>메일로 보내기</strong>로 ' + ORDER_EMAIL + '에 보내 주세요. 입금은 <strong>카카오뱅크 3333-05-9247477</strong>(예금주 홍승표)로 14,000원을 하시면 됩니다.';
     }
     card.appendChild(p);
 
@@ -313,7 +313,15 @@
     actions.className = 'result-actions';
 
     if (summary) {
-      var copyBtn = makeButton(kind === 'ok' ? '주문 내용 복사' : '주문서 복사', 'btn--gold');
+      if (kind === 'ok') {
+        var acctBtn = makeButton('계좌번호 복사', 'btn--gold');
+        acctBtn.id = 'resultCopyAccountBtn';
+        acctBtn.setAttribute('data-copy-account', '');
+        acctBtn.innerHTML = '<span class="acct-copy-label">계좌번호 복사</span>';
+        actions.appendChild(acctBtn);
+      }
+      var copyBtn = makeButton(kind === 'ok' ? '주문 내용 복사' : '주문서 복사', kind === 'ok' ? 'btn--burg' : 'btn--gold');
+      copyBtn.id = 'copyOrderBtn';
       actions.appendChild(copyBtn);
 
       if (kind !== 'ok') {
@@ -341,7 +349,7 @@
     var note = document.createElement('p');
     note.className = 'result-note';
     note.innerHTML = kind === 'ok'
-      ? '잠시 후에도 안내가 오지 않으면 031-556-8963 또는 hkvoice@naver.com으로 알려 주세요.'
+      ? '입금자명이 성함과 다르면 031-556-8963 또는 hkvoice@naver.com으로 알려 주세요.'
       : '휴대폰에서 [메일로 보내기]가 열리지 않으면 [주문서 복사] 후 문자로 보내 주세요.';
     card.appendChild(note);
 
@@ -354,7 +362,7 @@
           setTimeout(function () { toast.textContent = ''; }, 3500);
         });
       };
-      var cb = card.querySelector('.result-actions button');
+      var cb = card.querySelector('#copyOrderBtn');
       if (cb) cb.addEventListener('click', copyHandler);
     }
 
@@ -421,6 +429,35 @@
   if (form) {
     form.addEventListener('submit', handleOrderSubmit);
   }
+
+  /* ------------------------------------------------------------------
+     8. 입금 계좌번호 복사 (입금 계좌 카드 · 주문 접수 카드)
+     ------------------------------------------------------------------ */
+  var ACCOUNT_NUMBER = '3333-05-9247477';
+  var ACCOUNT_LABEL = '카카오뱅크 3333-05-9247477 · 예금주 홍승표';
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-copy-account]') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var scope = btn.closest('.pay-box, .result-card');
+    var toast = scope ? scope.querySelector('.acct-toast, .result-toast') : null;
+    var label = btn.querySelector('.acct-copy-label');
+    var original = label ? label.textContent : '';
+    copyText(ACCOUNT_NUMBER).then(function (ok) {
+      if (toast) {
+        toast.textContent = ok
+          ? '계좌번호를 복사했습니다 · ' + ACCOUNT_LABEL
+          : '복사가 되지 않았습니다. 계좌번호 ' + ACCOUNT_NUMBER + '를 직접 적어 주세요.';
+        setTimeout(function () { toast.textContent = ''; }, 3500);
+      }
+      if (ok && label) {
+        label.textContent = '복사되었습니다';
+        btn.classList.add('is-copied');
+        setTimeout(function () { label.textContent = original; btn.classList.remove('is-copied'); }, 2000);
+      }
+    });
+  });
 
   /* 자바스크립트를 켠 채 FormSubmit _next 로 돌아온 경우 (?sent=1) */
   try {
