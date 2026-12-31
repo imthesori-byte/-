@@ -285,6 +285,8 @@
 
   function orderAmountText(summary) {
     if (!summary) return '24,000원';
+    if (summary.indexOf('6종 올인원') !== -1) return '89,000원';
+    if (summary.indexOf('5종 세트') !== -1) return '80,000원';
     if (summary.indexOf('5종 올인원') !== -1) return '74,000원';
     if (summary.indexOf('4종 풀세트') !== -1) return '64,000원';
     if (summary.indexOf('3종 세트') !== -1) return '49,000원';
