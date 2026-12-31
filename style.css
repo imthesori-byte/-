@@ -1327,6 +1327,43 @@ strong { font-weight: 600; }
   color: #77726a;
 }
 
+/* 시 방(자작시 14편)으로 가는 한 줄 링크 */
+.poem-room { margin-top: 30px; }
+.poem-room-link {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 17px 28px 16px;
+  border: 1px solid rgba(107, 34, 48, 0.3);
+  background: rgba(250, 247, 242, 0.62);
+  transition: background 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+}
+.poem-room-link:hover {
+  background: var(--paper);
+  border-color: var(--wine);
+  transform: translateY(-2px);
+}
+.prl-title {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--wine);
+}
+.prl-sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gold-deep);
+}
+.prl-arrow {
+  font-style: normal;
+  color: var(--wine);
+  transition: transform 0.45s var(--ease);
+}
+.poem-room-link:hover .prl-arrow { transform: translateX(5px); }
+
 /* =========================================================
    FAQ
    ========================================================= */
@@ -1420,6 +1457,7 @@ strong { font-weight: 600; }
   .faq-a { padding-left: 32px; margin-top: 10px; }
   .faq-a p { font-size: 13.5px; }
   .faq-item { padding: 24px 0 26px; }
+  .poem-room-link { padding: 15px 20px 14px; gap: 4px 12px; }
 }
 
 /* =========================================================

@@ -88,7 +88,7 @@
   var sections = [];
   navLinks.forEach(function (link) {
     var id = link.getAttribute("href");
-    var el = id && id.length > 1 ? document.querySelector(id) : null;
+    var el = id && id.charAt(0) === "#" && id.length > 1 ? document.querySelector(id) : null;
     if (el) sections.push({ el: el, link: link });
   });
   /* the contact section has no nav item: entering it clears the underline */
